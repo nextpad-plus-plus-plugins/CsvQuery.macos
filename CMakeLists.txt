@@ -35,6 +35,11 @@ set_target_properties(CsvQuery PROPERTIES PREFIX "" SUFFIX ".dylib")
 target_link_options(CsvQuery PRIVATE "-Wl,-current_version,${PROJECT_VERSION}")
 set(PLUGIN_INSTALL_DIR "$ENV{HOME}/Library/Application Support/Nextpad++/plugins/CsvQuery")
 install(TARGETS CsvQuery DESTINATION "${PLUGIN_INSTALL_DIR}")
+# Toolbar icon pair — NPPN_TBMODIFICATION passes "toolbar.png"; the host loads
+# it (and toolbar_dark.png in dark mode) from the plugin's install folder.
+install(FILES "${CMAKE_SOURCE_DIR}/assets/toolbar.png"
+              "${CMAKE_SOURCE_DIR}/assets/toolbar_dark.png"
+        DESTINATION "${PLUGIN_INSTALL_DIR}")
 
 # Engine unit tests (host-arch only, not part of the plugin)
 add_executable(engine_test EXCLUDE_FROM_ALL
